@@ -54,7 +54,7 @@ int main(void) {
     }
     if(pid2 == 0){
         printf("In CHILD-2 (PID=%d): executing command %s ...\n", getpid(), argv2[0]);
-        if(dup2(fd1[0], STDOUT_FILENO) == -1){
+        if(dup2(fd1[0], STDIN_FILENO) == -1){
             perror("dup2 error with pid2 in");
             exit(1);
         }
@@ -81,7 +81,7 @@ int main(void) {
     }
     if(pid3 == 0){
         printf("In CHILD-1 (PID=%d): executing command %s ...\n", getpid(), argv1[0]);
-        if(dup2(fd2[0], STDOUT_FILENO) == -1){
+        if(dup2(fd2[0], STDIN_FILENO) == -1){
             perror("dup2 error with pid3");
             exit(1);
         }
@@ -89,7 +89,7 @@ int main(void) {
         close(fd1[1]);
         close(fd2[0]);
         close(fd2[1]);
-        execvp(argv1[0], argv1);
+        execvp(argv3[0], argv3);
         perror("execvp error in pid3");
         exit(1);
     } 

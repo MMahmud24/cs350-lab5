@@ -8,8 +8,8 @@
 
 int main(void) {
     char * argv1[] = {"cat", "Makefile", 0};
-    char * argv2[] = {"head", "-4", 0};
-    //char * argv2[] = {"wc", "-l", 0};
+    // char * argv2[] = {"head", "-4", 0};
+    char * argv2[] = {"wc", "-l", 0};
     
     setbuf(stdout, NULL);
 
@@ -46,7 +46,7 @@ int main(void) {
     }
     if(pid2 == 0){
         printf("In CHILD-2 (PID=%d): executing command %s ...\n", getpid(), argv2[0]);
-        if(dup2(fd[1], STDOUT_FILENO) == -1){
+        if(dup2(fd[0], STDIN_FILENO) == -1){
             perror("dup2 error with pid2");
             exit(1);
         }
